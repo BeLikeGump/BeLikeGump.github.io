@@ -7,6 +7,7 @@ baseurl: ""
 lang: zh-CN
 timezone: Asia/Shanghai
 github_username: belikegump
+goatcounter: "https://belikegump.goatcounter.com"
 theme: minima
 plugins:
   - jekyll-feed
