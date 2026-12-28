@@ -6,13 +6,12 @@
       <a href="{{ '/feed.xml' | relative_url }}" data-goatcounter-click="rss">RSS 订阅</a>
       <a href="https://github.com/{{ site.github_username | escape }}" data-goatcounter-click="github">GitHub</a>
       <span>© {{ site.time | date: '%Y' }}</span>
-      {% if jekyll.environment == 'production' and site.goatcounter %}
-        <span data-visits="TOTAL" hidden>全站累计访问 <span></span> 次</span>
-      {% endif %}
     </div>
   </div>
 </footer>
 {% if jekyll.environment == 'production' and site.goatcounter %}
   <script data-goatcounter="{{ site.goatcounter | escape }}/count" async src="https://gc.zgo.at/count.js"></script>
-  <script defer src="{{ '/assets/visits.js' | relative_url }}"></script>
+  {% if page.layout == 'post' %}
+    <script defer src="{{ '/assets/article-visits.js' | relative_url }}"></script>
+  {% endif %}
 {% endif %}
